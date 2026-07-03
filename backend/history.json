@@ -1,0 +1,26 @@
+[
+    {
+        "customer": "iphone",
+        "reply": "We have the **Apple iPhone 16** available for \u20b979999. There are 4 units in stock.\n\nPlease let me know if you have any other questions or would like to proceed. Thank you!"
+    },
+    {
+        "customer": "washing mashine?",
+        "reply": "Certainly! We have the **LG Washing Machine 8kg** available for \u20b928,999. We currently have 6 units in stock.\n\nLet me know if you have any other questions!"
+    },
+    {
+        "customer": "waching machine ?\n",
+        "reply": "Certainly! We have the **LG Washing Machine 8kg** available for **\u20b928999**. We have **6** units in stock.\n\nPlease let me know if you have any other questions."
+    },
+    {
+        "customer": "iphone?",
+        "reply": "I apologize, but we do not carry iPhones at ABC Electronics. Please let me know if you have any other questions, and I'll be happy to assist you. Thank you!"
+    },
+    {
+        "customer": "tv details?",
+        "reply": "Certainly! We have the **Samsung Smart TV 43 inch** available for \u20b945,999. It's a 4K UHD Smart TV with HDR, and we currently have 10 units in stock.\n\nLet me know if you'd like more information!"
+    },
+    {
+        "customer": "Do you have Samsung TV?",
+        "reply": "Thank you for reaching out!\n\nUnfortunately, we do not currently have any Samsung TVs in stock at ABC Electronics. At this time, we also don't have any other television brands available to recommend as alternatives.\n\nWe sincerely apologize for any inconvenience this may cause. Please let us know if you have any other product inquiries; we'd be happy to assist!"
+    }
+]

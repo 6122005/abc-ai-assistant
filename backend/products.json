@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "name": "Samsung Smart TV 43 inch",
+        "brand": "Samsung",
+        "category": "TV",
+        "price": 45999,
+        "stock": 10,
+        "description": "4K UHD Smart TV with HDR"
+    },
+    {
+        "id": 2,
+        "name": "LG Washing Machine 8kg",
+        "brand": "LG",
+        "category": "Washing Machine",
+        "price": 28999,
+        "stock": 6,
+        "description": "Front Load Fully Automatic"
+    },
+    {
+        "id": 3,
+        "name": "Dell Inspiron 15",
+        "brand": "Dell",
+        "category": "Laptop",
+        "price": 64999,
+        "stock": 8,
+        "description": "Intel i5 13th Gen 16GB RAM"
+    },
+    {
+        "id": 4,
+        "name": "Apple iPhone 16",
+        "brand": "Apple",
+        "category": "Mobile",
+        "price": 79999,
+        "stock": 4,
+        "description": "128GB Storage"
+    },
+    {
+        "id": 5,
+        "name": "Sony Bluetooth Speaker",
+        "brand": "Sony",
+        "category": "Speaker",
+        "price": 6999,
+        "stock": 15,
+        "description": "Portable Wireless Speaker"
+    },
+    {
+        "id": 6,
+        "name": "Voltas 1.5 Ton AC",
+        "brand": "Voltas",
+        "category": "AC",
+        "price": 37999,
+        "stock": 2,
+        "description": "5 Star Inverter Split AC"
+    }
+]
