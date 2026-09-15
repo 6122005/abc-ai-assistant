@@ -1,48 +1,3 @@
-# import os
-
-# import google.generativeai as genai
-
-# from dotenv import load_dotenv
-
-# load_dotenv()
-
-# genai.configure(
-#     api_key=os.getenv("GOOGLE_API_KEY")
-# )
-
-# model = genai.GenerativeModel(
-#     "gemini-2.5-flash"
-# )
-
-
-# def ask_ai(prompt: str):
-
-#     response = model.generate_content(prompt)
-
-#     return response.text.strip()
-
-# import os
-# import streamlit as st
-# import google.generativeai as genai
-# from dotenv import load_dotenv
-
-# load_dotenv()
-
-# api_key = os.getenv("GOOGLE_API_KEY")
-
-# # Use Streamlit Secrets if .env is not available
-# if not api_key:
-#     api_key = st.secrets.get("GOOGLE_API_KEY")
-
-# genai.configure(api_key=api_key)
-
-# model = genai.GenerativeModel("gemini-2.5-flash")
-
-
-# def ask_ai(prompt):
-#     response = model.generate_content(prompt)
-#     return response.text.strip()
-
 import os
 import streamlit as st
 import google.generativeai as genai
@@ -50,16 +5,39 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-api_key = os.getenv("GOOGLE_API_KEY")
 
-if not api_key:
-    api_key = st.secrets.get("GOOGLE_API_KEY")
+def get_api_key():
+    """Retrieve API key from environment variable or Streamlit secrets."""
+    api_key = os.getenv("GOOGLE_API_KEY")
+    if api_key:
+        return api_key.strip()
 
-genai.configure(api_key=api_key)
+    try:
+        if "GOOGLE_API_KEY" in st.secrets:
+            return st.secrets["GOOGLE_API_KEY"].strip()
+    except Exception:
+        pass
 
-model = genai.GenerativeModel("gemini-2.5-flash")
+    return None
 
 
-def ask_ai(prompt):
-    response = model.generate_content(prompt)
-    return response.text.strip()
+def ask_ai(prompt: str) -> str:
+    api_key = get_api_key()
+
+    if not api_key:
+        return (
+            "⚠️ **API Key Missing**: `GOOGLE_API_KEY` was not found.\n\n"
+            "If you are running on **Streamlit Cloud**, please add your Gemini API key in:\n"
+            "**Manage app (lower right) → Settings (⋮) → Secrets**:\n\n"
+            "```toml\n"
+            "GOOGLE_API_KEY = \"your_gemini_api_key_here\"\n"
+            "```"
+        )
+
+    try:
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel("gemini-2.5-flash")
+        response = model.generate_content(prompt)
+        return response.text.strip()
+    except Exception as e:
+        return f"⚠️ **AI Error**: {str(e)}"
